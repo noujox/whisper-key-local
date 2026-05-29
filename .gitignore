@@ -131,3 +131,12 @@ pyapp-build/build-config.json
 CLAUDE.local.md
 .claude/local-memory/
 .claude/settings.local.json
+
+# Temp session artifacts
+section3-content.txt
+section4-content.txt
+session-*.txt
+session-*.md
+
+# Playwright MCP
+.playwright-mcp/

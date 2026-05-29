@@ -88,6 +88,28 @@ Whisper Key detects your GPU on first launch and offers one-press install of the
 
 For manual setup or troubleshooting, see the **[GPU Setup Guide](docs/gpu-setup.md)**.
 
+### Vulkan GPU (Whisper.cpp Engine)
+
+Whisper Key can use the **Vulkan** GPU backend via the whisper.cpp engine (pywhispercpp) for GPU acceleration on any Vulkan-capable GPU (NVIDIA, AMD, Intel).
+
+**Prerequisites:**
+- Windows with Visual Studio 2022 Build Tools (Native Desktop workload)
+- [Vulkan SDK](https://vulkan.lunarg.com/) 1.3.296+
+- Python 3.11+
+
+**Setup (one command):**
+```powershell
+scripts/build-vulkan.ps1
+```
+The script auto-detects Visual Studio, activates the developer environment, builds pywhispercpp from source with `GGML_VULKAN=1`, and caches the resulting wheel for repeat use. Re-running uses the cache — no rebuild needed.
+
+**Rollback to CPU:**
+```powershell
+scripts/rollback-vulkan.ps1
+```
+
+CPU-only `pip install -e .` continues to work without any GPU dependencies.
+
 ## ⚙️ Configuration
 
 Local settings at:

@@ -41,6 +41,15 @@ whisper: # Whisper AI Model Settings
     # Strip a trailing period from transcription output
     strip_trailing_period: false
 
+    # Engine backend: "faster_whisper" (default) or "whisper_cpp"
+    # whisper_cpp uses pywhispercpp with GPU-loaded model (no reload per transcription)
+    engine_type: faster_whisper
+
+    # whisper.cpp model directory (optional)
+    # Path to directory containing ggml model files (e.g., ggml-large-v3-turbo.bin)
+    # If unset, the engine resolves models via the model registry
+    cpp_model_dir: ""
+
     # Available models (set enabled: false to hide from menu)
     # To add custom models (CTranslate2 format), add entry with source (HuggingFace or local path)
     # Example: my-model: {source: "username/repo-ct2", label: "My Model", group: custom}

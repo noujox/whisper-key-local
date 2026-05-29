@@ -14,7 +14,7 @@ from .platform import app, permissions, console
 from .config_manager import ConfigManager
 from .audio_recorder import AudioRecorder
 from .hotkey_listener import HotkeyListener
-from .whisper_engine import WhisperEngine
+from .whisper_engine import WhisperEngine, create_whisper_engine
 from .voice_activity_detection import VadManager
 from .clipboard_manager import ClipboardManager
 from .state_manager import StateManager
@@ -96,22 +96,11 @@ def setup_streaming(streaming_config, model_registry):
     )
 
 def setup_whisper_engine(whisper_config, vad_manager, model_registry, log_transcriptions=False, config_manager=None):
+    engine_type = whisper_config.get('engine_type', 'faster_whisper')
     try:
-        return WhisperEngine(
-            model_key=whisper_config['model'],
-            device=whisper_config['device'],
-            compute_type=whisper_config['compute_type'],
-            language=whisper_config['language'],
-            beam_size=whisper_config['beam_size'],
-            initial_prompt=whisper_config.get('initial_prompt', ''),
-            hotwords=whisper_config.get('hotwords', []),
-            strip_trailing_period=whisper_config.get('strip_trailing_period', False),
-            vad_manager=vad_manager,
-            model_registry=model_registry,
-            log_transcriptions=log_transcriptions
-        )
+        return create_whisper_engine(engine_type, whisper_config, vad_manager, model_registry, log_transcriptions)
     except RuntimeError as e:
-        if whisper_config['device'] != 'cuda' or not config_manager:
+        if engine_type != 'faster_whisper' or whisper_config['device'] != 'cuda' or not config_manager:
             raise
         return _handle_gpu_failure(e, whisper_config, vad_manager, model_registry, log_transcriptions, config_manager)
 

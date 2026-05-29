@@ -1,0 +1,50 @@
+# openspec/config.yaml
+schema: spec-driven
+
+context: |
+  Tech stack: Python 3.11+, setuptools (src/ layout)
+  Architecture: Component-based with StateManager orchestrating audio capture → transcription → clipboard delivery. Platform abstraction layer in src/whisper_key/platform/ with mirrored macOS/windows API. YAML-driven configuration.
+  Testing: No test runner, test files, or test dependencies detected.
+  Style: Modular components, explicit naming, no docstrings/comments unless essential. No backward compatibility.
+
+rules:
+  proposal:
+    - Include motivation, scope, and approach for the change
+    - Reference affected components
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows
+    - Document architecture decisions with rationale
+    - Reference the platform abstraction contract
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    - Follow existing code patterns (no docstrings, explicit naming)
+    tdd: false
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: "pip install -e ."
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas
+
+testing:
+  strict_tdd: false
+  reason: "No test runner, test files, or test dependencies detected in the project. TDD cannot be enforced without a test framework."
+  runner: null
+  runner_available: false
+  layers:
+    unit: { available: false, tool: null }
+    integration: { available: false, tool: null }
+    e2e: { available: false, tool: null }
+  coverage:
+    available: false
+    command: null
+  quality:
+    linter: { available: false, command: null }
+    type_checker: { available: false, command: null }
+    formatter: { available: false, command: null }

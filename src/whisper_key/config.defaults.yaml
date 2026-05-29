@@ -235,7 +235,7 @@ clipboard: # Clipboard Behavior
     #   - "ctrl+v"         (standard paste)
     #   - "ctrl+shift+v"   (plain text paste in some apps)
     #   - "shift+insert"   (terminal paste)
-    paste_hotkey: "ctrl+v | macos: cmd+v"
+    paste_hotkey: "ctrl+shift+v | macos: cmd+shift+v"
 
     # Delay after clipboard copy, before sending paste hotkey (seconds, paste mode)
     # Lets clipboard listeners (e.g. Windows Clipboard History) finish reading
